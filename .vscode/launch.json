@@ -1,0 +1,31 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Scan a host",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pqcscan",
+      "args": ["-v", "${input:target}"],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Scan a host (JSON)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pqcscan",
+      "args": ["--json", "${input:target}"],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ],
+  "inputs": [
+    {
+      "id": "target",
+      "type": "promptString",
+      "description": "Host to scan (host, host:port, or URL)",
+      "default": "cloudflare.com"
+    }
+  ]
+}

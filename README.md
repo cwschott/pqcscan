@@ -1,4 +1,5 @@
 # pqcscan
+[![tests](https://github.com/cwschott/pqcscan/actions/workflows/tests.yml/badge.svg)](https://github.com/cwschott/pqcscan/actions/workflows/tests.yml)
 
 A command-line tool that checks whether a TLS server is ready for
 post-quantum cryptography (PQC).

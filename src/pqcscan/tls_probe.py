@@ -80,6 +80,9 @@ class _ConnectionClosed(Exception):
 RECORD_ALERT = 0x15
 RECORD_HANDSHAKE = 0x16
 _MAX_RECORD_LENGTH = 2**14 + 256
+# A ServerHello or HelloRetryRequest is a few hundred bytes. Refusing anything
+# far larger stops a hostile server from making the scanner buffer up to 16 MB.
+_MAX_HANDSHAKE_MESSAGE = 2**16
 
 _HANDSHAKE_CLIENT_HELLO = 0x01
 _HANDSHAKE_SERVER_HELLO = 0x02
@@ -292,6 +295,8 @@ def read_first_message(sock: socket.socket) -> tuple[int, bytes]:
         handshake += payload
         if len(handshake) >= 4:
             message_length = int.from_bytes(handshake[1:4], "big")
+            if message_length > _MAX_HANDSHAKE_MESSAGE:
+                raise ProtocolError(f"handshake message length {message_length} is implausibly large")
             if len(handshake) >= 4 + message_length:
                 return RECORD_HANDSHAKE, bytes(handshake[: 4 + message_length])
 

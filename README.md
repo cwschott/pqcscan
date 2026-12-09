@@ -16,8 +16,9 @@ Only scan systems you own or have permission to test.
 
 ## Why
 
-In June 2026, Executive Order 14409 moved the U.S. federal PQC migration
-deadline from 2035 to 2031. NIST IR 8547 deprecates RSA and elliptic-curve
+In June 2026, Executive Order 14412 set federal deadlines of 2030 for
+post-quantum key exchange and 2031 for post-quantum signatures on
+high-value systems, years ahead of the earlier 2035 target. NIST IR 8547 deprecates RSA and elliptic-curve
 cryptography after 2030 and disallows them after 2035. In December 2026,
 Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle
 jointly urged organizations to adopt NIST's PQC standards "as soon as
@@ -196,5 +197,5 @@ supported, against a real TLS stack rather than hand-built bytes.
 
 - [RFC 8446: TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446) (§4.1.4, HelloRetryRequest)
 - [NIST IR 8547: Transition to Post-Quantum Cryptography Standards](https://csrc.nist.gov/pubs/ir/8547/ipd)
-- [EO 14409 moves the federal PQC deadline to 2031 (Sectigo)](https://www.sectigo.com/blog/us-government-pqc-deadline-2031-quantum-cryptography-migration)
+- [Executive Order 14412, Securing the Nation Against Advanced Cryptographic Attacks (Federal Register)](https://www.federalregister.gov/documents/2026/06/25/2026-12909/securing-the-nation-against-advanced-cryptographic-attacks)
 - [Tech companies' joint PQC statement, Dec 2026 (NBC News)](https://www.nbcnews.com/tech/tech-news/tech-giants-statement-upgrade-encryption-ai-advances-anthropic-nsa-rcna612556)

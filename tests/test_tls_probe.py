@@ -108,6 +108,15 @@ class TestReadFirstMessage:
         with pytest.raises(ProtocolError):
             read_first_message(sock)  # type: ignore[arg-type]
 
+    def test_rejects_implausibly_large_handshake_message(self) -> None:
+        # A ServerHello header claiming a 16 MB body: the scanner should give up
+        # at once rather than keep reading records into memory.
+        header = b"\x02" + (2**24 - 1).to_bytes(3, "big")
+        record = struct.pack("!BHH", RECORD_HANDSHAKE, 0x0303, len(header)) + header
+        sock = FakeSocket(record)
+        with pytest.raises(ProtocolError, match="implausibly large"):
+            read_first_message(sock)  # type: ignore[arg-type]
+
 
 class TestInterpretResponse:
     def test_matching_retry_request_means_supported(self) -> None:
